@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Tools</title>
+  <link rel="stylesheet" href="work_tools.css">
+  <script src="work_tools.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Work Tools</h1>
+    </header>
+
+    <section class="card converter-card">
+      <div class="converter-grid">
+        <div class="field">
+          <div class="field-head">
+            <label for="source-text">Source</label>
+            <span class="char-count" id="source-count">0 chars</span>
+          </div>
+          <textarea id="source-text" placeholder="Type or paste text here..." spellcheck="false"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="converted-text">Converted</label>
+            <div class="field-meta">
+              <span class="copied-badge" id="copied-badge">Copied</span>
+              <span class="char-count" id="converted-count">0 chars</span>
+            </div>
+          </div>
+          <textarea id="converted-text" placeholder="Converted text will appear here..." readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="converter-controls">
+        <button type="button" class="toggle-btn" id="keep-lines-btn" aria-pressed="false">
+          <span class="toggle-dot"></span>
+          <span>Keep line breaks</span>
+        </button>
+      </div>
+    </section>
+
+    <details class="card expander" id="favicon-expander">
+      <summary class="expander-summary">
+        <span>Favicon Extractor</span>
+        <svg class="chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </summary>
+
+      <div class="expander-content">
+        <div class="url-row">
+          <input type="text" id="site-url" placeholder="Enter URL" autocomplete="off" spellcheck="false">
+          <div class="status" id="favicon-status"></div>
+        </div>
+
+        <div class="favicon-grid">
+          <div class="preview-block">
+            <div class="preview-head">
+              <b>48×48</b>
+              <span id="meta-48">WEBP</span>
+            </div>
+            <div class="canvas-wrap favicon-slot" id="slot-48">
+              <span class="empty-mark">—</span>
+              <canvas id="canvas-48" width="48" height="48"></canvas>
+            </div>
+          </div>
+
+          <div class="preview-block">
+            <div class="preview-head">
+              <b>Max Resolution</b>
+              <span id="meta-max">WEBP</span>
+            </div>
+            <div class="canvas-wrap favicon-slot" id="slot-max">
+              <span class="empty-mark">—</span>
+              <canvas id="canvas-max" width="256" height="256"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
